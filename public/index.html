@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Okegom Online Social Network</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <canvas id="c" width="320" height="240"></canvas>
+    <div id="gate">
+      <div class="big">click / touch here to start</div>
+      <div class="small">（音声を再生するためにタップしてください）</div>
+    </div>
+  </div>
+  <script src="/game.js"></script>
+  <script>
+    // live-reload: poll server version, reload on change
+    (function () {
+      let last = null;
+      async function check() {
+        try {
+          const v = await fetch("/__version", { cache: "no-store" }).then(r => r.text());
+          if (last === null) last = v;
+          else if (v !== last) location.reload();
+        } catch (e) {}
+      }
+      setInterval(check, 1000);
+    })();
+  </script>
+</body>
+</html>
